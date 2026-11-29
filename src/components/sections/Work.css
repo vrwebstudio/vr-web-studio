@@ -1,0 +1,603 @@
+
+/* ===========================
+   WORK SECTION
+=========================== */
+
+.work-section {
+  --work-ink: #20231f;
+  --work-muted: #777970;
+  --work-accent: #405fe9;
+  --work-paper: #f8f7f2;
+
+  background: var(--work-paper);
+  color: var(--work-ink);
+  padding: 120px 7%;
+}
+
+.work-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* Header */
+
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.work-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2.5px;
+  color: var(--work-muted);
+  margin-bottom: 22px;
+}
+
+.work-eyebrow span {
+  width: 27px;
+  height: 2px;
+  background: var(--work-accent);
+}
+
+.work-header h2 {
+  font-size: clamp(44px, 5.5vw, 75px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  font-weight: 800;
+}
+
+.work-header h2 span {
+  color: var(--work-accent);
+}
+
+.work-intro {
+  max-width: 330px;
+  padding-bottom: 5px;
+}
+
+.work-intro p {
+  color: var(--work-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.work-count {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+  color: var(--work-accent);
+}
+
+/* Project grid */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 55px;
+}
+
+.work-card {
+  min-width: 0;
+}
+
+.work-image {
+  position: relative;
+  aspect-ratio: 1.5 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9e9e2;
+}
+
+.project-preview {
+  width: 100%;
+  height: 100%;
+  padding: 7% 8% 0;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+
+.work-card:hover .project-preview {
+  transform: scale(1.035);
+}
+
+/* Browser-style previews */
+
+.restaurant-preview,
+.saas-preview,
+.fitness-preview,
+.estate-preview {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 6%;
+}
+
+.restaurant-preview {
+  background: #e8e4d9;
+  color: #303a2c;
+  font-family: Georgia, serif;
+}
+
+.restaurant-nav,
+.saas-nav,
+.fitness-nav,
+.estate-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(7px, 0.8vw, 10px);
+  letter-spacing: 0.7px;
+}
+
+.restaurant-nav strong {
+  font-size: clamp(10px, 1.2vw, 15px);
+  letter-spacing: -0.5px;
+}
+
+.restaurant-body {
+  position: relative;
+  margin-top: 12%;
+}
+
+.restaurant-body > span,
+.estate-body > span {
+  font-family: Arial, sans-serif;
+  font-size: clamp(6px, 0.7vw, 9px);
+  letter-spacing: 2px;
+}
+
+.restaurant-body h3 {
+  font-size: clamp(25px, 4vw, 48px);
+  line-height: 1.08;
+  margin: 12px 0;
+  letter-spacing: -2px;
+  position: relative;
+  z-index: 2;
+}
+
+.restaurant-body h3 i,
+.estate-body h3 i {
+  color: #78866c;
+  font-weight: 400;
+}
+
+.restaurant-body p,
+.estate-body p {
+  font-family: Arial, sans-serif;
+  font-size: clamp(7px, 0.8vw, 10px);
+  color: #74766b;
+}
+
+.restaurant-button {
+  display: inline-block;
+  margin-top: 15px;
+  background: #354331;
+  color: white;
+  padding: 9px 13px;
+  font-family: Arial, sans-serif;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.restaurant-food {
+  position: absolute;
+  width: 45%;
+  height: 100%;
+  right: -8%;
+  top: -15%;
+  display: grid;
+  place-items: center;
+}
+
+.food-plate {
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f8f5e9;
+  box-shadow: 0 8px 20px #5c614326;
+  display: grid;
+  place-items: center;
+}
+
+.food-center {
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9eae68 0 15%, #c17d43 17% 35%, #d8c78b 37% 60%, #8a9c63 62%);
+}
+
+/* SaaS preview */
+
+.saas-preview {
+  background: #e6e9f8;
+  color: #202b4b;
+  font-family: Arial, sans-serif;
+}
+
+.saas-nav strong {
+  font-size: clamp(11px, 1.3vw, 16px);
+  letter-spacing: -1px;
+}
+
+.saas-pill {
+  display: inline-block;
+  background: #dce2ff;
+  color: #405fe9;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.saas-body {
+  margin-top: 8%;
+}
+
+.saas-body h3 {
+  font-size: clamp(27px, 4vw, 48px);
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 12px 0;
+}
+
+.saas-body h3 span {
+  color: #526be0;
+}
+
+.saas-body p {
+  font-size: 9px;
+  color: #69738e;
+}
+
+.saas-button {
+  display: inline-block;
+  margin-top: 12px;
+  background: #405fe9;
+  color: white;
+  padding: 10px 13px;
+  border-radius: 4px;
+  font-size: 8px;
+}
+
+.saas-dashboard {
+  position: absolute;
+  width: 47%;
+  height: 52%;
+  right: 4%;
+  bottom: 0;
+  display: flex;
+  gap: 5px;
+  padding: 7px;
+  background: white;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 8px 25px #343f7320;
+}
+
+.dashboard-sidebar {
+  width: 20%;
+  background: #e9edff;
+  border-radius: 3px;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dashboard-main div {
+  height: 20%;
+  background: #f0f1f8;
+  border-radius: 3px;
+}
+
+.dashboard-main div:first-child {
+  width: 75%;
+  background: #cdd5fb;
+}
+
+/* Fitness preview */
+
+.fitness-preview {
+  background: #222b25;
+  color: #f1f0e9;
+  font-family: Arial, sans-serif;
+}
+
+.fitness-nav strong {
+  font-size: clamp(12px, 1.5vw, 18px);
+  letter-spacing: 2px;
+}
+
+.fitness-nav strong span {
+  color: #c5e76b;
+}
+
+.fitness-body {
+  margin-top: 9%;
+  position: relative;
+}
+
+.fitness-body > span {
+  color: #b7c6a7;
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.fitness-body h3 {
+  font-size: clamp(35px, 5.5vw, 65px);
+  line-height: 0.92;
+  letter-spacing: -3px;
+  margin: 15px 0;
+  font-weight: 900;
+  position: relative;
+  z-index: 2;
+}
+
+.fitness-body h3 i {
+  color: #c5e76b;
+  font-style: normal;
+}
+
+.fitness-button {
+  display: inline-block;
+  background: #c5e76b;
+  color: #222b25;
+  padding: 10px 13px;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.fitness-decoration {
+  position: absolute;
+  font-size: clamp(150px, 25vw, 300px);
+  font-weight: 900;
+  color: #ffffff0a;
+  right: 0;
+  top: -30%;
+  line-height: 1;
+}
+
+/* Real estate preview */
+
+.estate-preview {
+  background: #e9e6df;
+  color: #30342f;
+  font-family: Georgia, serif;
+}
+
+.estate-nav strong {
+  font-size: clamp(10px, 1.2vw, 15px);
+  letter-spacing: 1px;
+}
+
+.estate-body {
+  margin-top: 12%;
+  position: relative;
+  z-index: 2;
+}
+
+.estate-body h3 {
+  font-size: clamp(28px, 4vw, 49px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.estate-building {
+  position: absolute;
+  right: -7%;
+  bottom: -60px;
+  width: 48%;
+  height: 200px;
+  background: linear-gradient(145deg, #a5a99a, #747e72);
+  clip-path: polygon(15% 15%, 85% 0, 100% 100%, 0 100%);
+}
+
+.building-main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 40px 25px;
+}
+
+.building-main div {
+  height: 25px;
+  background: #d6d4c5;
+}
+
+/* Status and open link */
+
+.work-status {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 3;
+  padding: 8px 11px;
+  background: rgba(248, 247, 242, 0.95);
+  color: #405fe9;
+  border: 1px solid #405fe930;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.work-open {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #20231f;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* Project information */
+
+.work-card-info {
+  padding: 23px 2px 0;
+}
+
+.work-card-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--work-muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.work-card-top span:first-child {
+  color: var(--work-accent);
+}
+
+.work-card-info h3 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  font-weight: 800;
+  margin: 12px 0 9px;
+}
+
+.work-card-info p {
+  color: var(--work-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.work-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.work-tags span {
+  border: 1px solid rgba(32, 35, 31, 0.15);
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 9px;
+  color: var(--work-muted);
+}
+
+/* Bottom CTA */
+
+.work-bottom {
+  margin-top: 100px;
+  padding-top: 35px;
+  border-top: 1px solid rgba(32, 35, 31, 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.work-bottom > div > span {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  color: var(--work-muted);
+}
+
+.work-bottom h3 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1.5px;
+  margin-top: 10px;
+}
+
+.work-bottom h3 span {
+  color: var(--work-accent);
+}
+
+.work-bottom > a {
+  background: var(--work-accent);
+  color: white;
+  padding: 15px 20px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.work-bottom > a:hover {
+  background: #304bc6;
+  transform: translateY(-3px);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .work-section {
+    padding: 85px 6%;
+  }
+
+  .work-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .work-header h2 {
+    font-size: clamp(42px, 9vw, 60px);
+    letter-spacing: -2.5px;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+    row-gap: 38px;
+  }
+
+  .work-image {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .work-card-info h3 {
+    font-size: 23px;
+  }
+
+  .work-bottom {
+    margin-top: 65px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .work-bottom > a {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview,
+  .work-bottom > a {
+    transition: none;
+  }
+}
