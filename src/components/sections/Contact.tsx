@@ -1,7 +1,6 @@
-
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import "./Contact.css";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
@@ -12,11 +11,16 @@ export default function Contact() {
     name: "",
     email: "",
     message: "",
-    website: "", // Honeypot spam field
   });
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (!form.name || !form.email || !form.message) {
+      setStatus("error");
+      return;
+    }
+
     setStatus("loading");
 
     try {
@@ -39,51 +43,44 @@ export default function Contact() {
         name: "",
         email: "",
         message: "",
-        website: "",
       });
     } catch (error) {
-      console.error("Contact form error:", error);
       setStatus("error");
+      console.error("Contact form error:", error);
     }
   }
 
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
-
         {/* Left side */}
         <div className="contact-info">
           <div className="contact-eyebrow">
             <span />
-            LET'S CONNECT
+            LET&apos; S CONNECT
           </div>
 
           <h2>
             Have an idea?
             <br />
-            Let's make it
+            Let&apos; s make it
             <br />
             <span>happen.</span>
           </h2>
 
           <p className="contact-description">
-            Have a project in mind or looking to build
-            something meaningful for your business?
-            We'd love to hear about it.
+            Have a project in mind or looking to build something meaningful for
+            your business? We&apos;d love to hear about it.
           </p>
 
           <div className="contact-details">
             <div className="contact-detail">
-              <span className="contact-detail-label">
-                THE STUDIO
-              </span>
+              <span className="contact-detail-label">THE STUDIO</span>
               <strong>VR Web Studio</strong>
             </div>
 
             <div className="contact-detail">
-              <span className="contact-detail-label">
-                OUR APPROACH
-              </span>
+              <span className="contact-detail-label">OUR APPROACH</span>
               <strong>Ideas into digital experiences.</strong>
             </div>
           </div>
@@ -100,13 +97,12 @@ export default function Contact() {
             <span>START A CONVERSATION</span>
             <h3>Tell us about your project.</h3>
             <p>
-              Fill in the details below and we'll get back
-              to you as soon as possible.
+              Fill in the details below and we&apos;ll get back to you as soon
+              as possible.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="contact-form">
-
             {/* Honeypot: hidden from normal visitors */}
             <div className="contact-honeypot" aria-hidden="true">
               <label htmlFor="website">Website</label>
@@ -116,10 +112,7 @@ export default function Contact() {
                 name="website"
                 tabIndex={-1}
                 autoComplete="off"
-                value={form.website}
-                onChange={(e) =>
-                  setForm({ ...form, website: e.target.value })
-                }
+                onChange={() => setForm({ ...form })}
               />
             </div>
 
@@ -134,9 +127,7 @@ export default function Contact() {
                 minLength={2}
                 maxLength={80}
                 value={form.name}
-                onChange={(e) =>
-                  setForm({ ...form, name: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
 
@@ -145,14 +136,12 @@ export default function Contact() {
               <input
                 id="email"
                 type="email"
-                placeholder="john@example.com"
+                placeholder="john&aposle.com"
                 autoComplete="email"
                 required
                 maxLength={254}
                 value={form.email}
-                onChange={(e) =>
-                  setForm({ ...form, email: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </div>
 
@@ -166,9 +155,7 @@ export default function Contact() {
                 minLength={10}
                 maxLength={5000}
                 value={form.message}
-                onChange={(e) =>
-                  setForm({ ...form, message: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
             </div>
 
@@ -204,12 +191,10 @@ export default function Contact() {
             </button>
 
             <p className="form-privacy">
-              Your information will only be used to respond
-              to your inquiry.
+              Your information will only be used to respond to your inquiry.
             </p>
           </form>
         </div>
-
       </div>
     </section>
   );
